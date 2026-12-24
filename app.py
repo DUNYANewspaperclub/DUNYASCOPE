@@ -5,6 +5,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
+<<<<<<< HEAD
     return render_template('index.html')
 
 @app.route('/about')
@@ -53,6 +54,9 @@ def puzzles():
 def wordle():
     return render_template('wordle.html')
 
+=======
+    return render_template('home.html')
+>>>>>>> c2f61dff13baf4a348b9a89b9dd24d8e1f5eec3a
 
 
 if __name__ == '_main_':

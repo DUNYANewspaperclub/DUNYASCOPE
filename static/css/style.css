@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 :root{
 --navy:#0b2a6b;
@@ -983,3 +984,65 @@ font-size:70px
 animation:none!important;
 transition:none!important
 }}
+=======
+h1,h2,h3,.sans,button,input,select,textarea,nav a{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.card{background:var(--surface);border-radius:20px;padding:26px;max-width:460px;margin:20px auto}
+label{display:block;font:600 14px "Trebuchet MS",sans-serif;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;transition:border-color .2s}
+textarea{min-height:130px;resize:vertical}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;margin:0;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:0}
+.seg span{display:block;text-align:center;padding:11px;border-radius:10px;border:2px solid var(--line);font-weight:700;transition:.2s}
+.seg input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg input:focus-visible+span{outline:3px solid var(--red)}
+.sec{overflow:hidden;max-height:0;opacity:0;transition:max-height .4s,opacity .4s}
+.sec.open{max-height:160px;opacity:1}
+.msg{color:var(--red);font-weight:600;min-height:22px;margin-top:10px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.list .li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--surface);margin-bottom:10px;animation:in .3s}
+.li b{flex:1;font-family:"Trebuchet MS",sans-serif}
+.li small{color:var(--mute);display:block;font-weight:400}
+.grow{display:grid;grid-template-columns:70px 1fr 56px auto;gap:8px;margin-bottom:8px;align-items:center}
+.grow input{padding:8px}
+.grow .gc{padding:2px;height:42px}
+
+
+.cw{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;--s:clamp(30px,6vw,42px)}
+.cwg{overflow-x:auto;max-width:100%;padding:4px}
+.grid{display:grid;gap:2px;width:max-content}
+.cc{position:relative;width:var(--s);height:var(--s)}
+.cb{width:var(--s);height:var(--s)}
+.cc input{width:100%;height:100%;padding:0;text-align:center;font:700 18px "Trebuchet MS",sans-serif;text-transform:uppercase;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.cc input.hl{background:rgba(47,91,209,.25)}
+.cc input.ok{background:#cdeccf;color:#145a1b}
+.cc input.bad{background:#f8d0cb;color:#8a1d12}
+.cn{position:absolute;top:1px;left:3px;font:700 10px "Trebuchet MS",sans-serif;z-index:1;pointer-events:none;color:var(--mute)}
+.cwb{display:flex;gap:8px;margin-top:14px}
+.cwl ul{list-style:none;padding:0;margin:0 0 14px}
+.cwl li{padding:6px 10px;border-radius:8px;cursor:pointer;transition:background .2s}
+.cwl li:hover,.cwl li.on{background:var(--surface)}
+.cwl small{color:var(--mute)}
+.wgb{display:grid;gap:6px;--ts:clamp(40px,11vw,56px);margin-bottom:14px}
+.wgr{display:grid;gap:6px;width:max-content}
+.wt{width:var(--ts);height:var(--ts);display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;font:700 24px "Trebuchet MS",sans-serif;text-transform:uppercase}
+.wt.t0{background:#6b7390;border-color:#6b7390;color:#fff}
+.wt.t1{background:#e0a82e;border-color:#e0a82e;color:#1a1a1a}
+.wt.t2{background:#2e9d4f;border-color:#2e9d4f;color:#fff}
+.wt[style*="--i"]{animation:flip .5s both;animation-delay:calc(var(--i)*.12s)}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:none}}
+.wgin{display:flex;gap:10px;max-width:360px}
+.wgin input{text-transform:uppercase;font:700 20px "Trebuchet MS",sans-serif;letter-spacing:.2em;text-align:center}
+.wgk{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.wgk .wt{width:34px;height:34px;font-size:16px;border-radius:8px}
+
+
+@media(max-width:820px){.cw{grid-template-columns:1fr}}
+@media(max-width:780px){.item{grid-template-columns:1fr 130px;gap:6px 14px}
+.item .d{grid-column:1/-1}
+.item .pic{font-size:44px}
+.bar{flex-wrap:wrap}
+.row{grid-template-columns:1fr}
+.hero::after{font-size:70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+>>>>>>> c2f61dff13baf4a348b9a89b9dd24d8e1f5eec3a
