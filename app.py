@@ -1,11 +1,20 @@
-from flask import Flask,render_template
+from flask import Flask, render_template
+from flask_sqlalchemy import SQLAlchemy
+import os
 
 app = Flask(__name__)
 
 
+basedir = os.path.abspath(os.path.dirname(__file__))
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'dunyascope.db')
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+
+db = SQLAlchemy(app)
+
+
 @app.route('/')
 def home():
-<<<<<<< HEAD
     return render_template('index.html')
 
 @app.route('/about')
@@ -54,11 +63,8 @@ def puzzles():
 def wordle():
     return render_template('wordle.html')
 
-=======
-    return render_template('home.html')
->>>>>>> c2f61dff13baf4a348b9a89b9dd24d8e1f5eec3a
 
 
-if __name__ == '_main_':
+if __name__ == '__main__':
     app.run(debug=True)
 
