@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Newsroom | DUNYASCOPE{% endblock %}
+{% block content %}
+<h1 class="page">Newsroom</h1>
+<p style="max-width:56ch;color:var(--mute);margin:-8px 0 18px">Write, update and remove the articles readers see in each
+    section.</p>
+
+<div class="card" style="max-width:none;margin-top:0">
+    <h2 style="margin:0 0 4px">{{ 'Update article' if article else 'Add an article' }}</h2>
+    <form method="POST" action="{{ url_for('admin') }}" enctype="multipart/form-data">
+        <input type="hidden" name="article_id" value="{{ article.id if article else '' }}">
+        <label for="title">Title</label>
+        <input id="title" name="title" required value="{{ article.title if article else '' }}">
+        <div class="row">
+            <div><label for="category">Section</label>
+                <select id="category" name="category">
+                    {% for category in categories %}<option value="{{ category.slug }}" {% if article and
+                        article.category_slug==category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor
+                    %}
+                </select>
+            </div>
+            <div><label for="author">Author</label><input id="author" name="author"
+                    value="{{ article.author if article else current_user.name }}"></div>
+        </div>
+        <div class="row">
+            <div><label for="date">Date</label><input id="date" name="date" type="date"
+                    value="{{ article.date if article else today }}"></div>
+            <div><label for="emoji">Emoji (used if no photo)</label><input id="emoji" name="emoji" maxlength="4"
+                    value="{{ article.emoji if article else '' }}"></div>
+        </div>
+        <label for="summary">Short summary</label><input id="summary" name="summary"
+            value="{{ article.summary if article else '' }}">
+        <label for="body">Article text (new line = new paragraph)</label><textarea id="body" name="body"
+            required>{{ article.body if article else '' }}</textarea>
+        <label for="original_language">Language this article is written in</label>
+        <select id="original_language" name="original_language">
+            <option value="en">English</option>
+            <option value="ru">Russian</option>
+            <option value="de">German</option>
+            <option value="tr">Turkish</option>
+            <option value="az">Azerbaijani</option>
+        </select>
+        <h3 class="sans">Translations (optional)</h3>
+        <p style="margin:0;color:var(--mute);font-size:14px">Add translated titles and article text when available.</p>
+        {% for code, language in [('ru','Russian'),('de','German'),('tr','Turkish'),('az','Azerbaijani')] %}
+        <details style="margin-top:8px">
+            <summary style="cursor:pointer;font-weight:700">{{ language }}</summary>
+            <label for="title_{{ code }}">Title in {{ language }}</label><input id="title_{{ code }}"
+                name="translation_title_{{ code }}">
+            <label for="body_{{ code }}">Text in {{ language }}</label><textarea id="body_{{ code }}"
+                name="translation_body_{{ code }}"></textarea>
+        </details>
+        {% endfor %}
+        <label for="image">Photo (optional)</label><input id="image" name="image" type="file" accept="image/*">
+        <label style="display:flex;gap:8px;align-items:center"><input name="editor_pick" type="checkbox" value="1"
+                style="width:auto" {% if article and article.editor_pick %}checked{% endif %}> Show as Editor’s
+            pick</label>
+        {% if error %}<div class="msg">{{ error }}</div>{% endif %}
+        <div style="display:flex;gap:10px;margin-top:10px">
+            <button class="btn red" type="submit">{{ 'Save changes' if article else 'Publish' }}</button>
+            {% if article %}<a class="btn ghost" href="{{ url_for('admin') }}" style="text-decoration:none">Cancel</a>{%
+            endif %}
+        </div>
+    </form>
+</div>
+
+<h2 class="sans">Published articles ({{ articles|length }})</h2>
+<div class="list">
+    {% for item in articles %}
+    <div class="li">
+        <div class="pic" style="width:54px;font-size:26px;flex:none">{{ item.emoji|default('📰') }}</div>
+        <b>{{ item.title }}<small>{{ item.category }} · {{ item.date }}</small></b>
+        <a class="btn ghost" href="{{ url_for('edit_article', article_id=item.id) }}"
+            style="text-decoration:none">Edit</a>
+        <form method="POST" action="{{ url_for('delete_article', article_id=item.id) }}"
+            onsubmit="return confirm('Remove this article?')">
+            <button class="btn" type="submit">Remove</button>
+        </form>
+    </div>
+    {% else %}<p class="empty">No articles yet. Add the first one above.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Authors | DUNYASCOPE{% endblock %}
+{% block content %}
+<h1 class="page">Our Authors</h1>
+<div class="authors">
+{% for author in authors %}
+  <a class="acard" href="{{ url_for('author', author_id=author.id) }}">
+    {% if author.photo %}<span class="av" style="background:url('{{ author.photo }}') center/cover"></span>
+    {% else %}<span class="av">{{ author.name[:1]|upper }}</span>{% endif %}
+    <b class="sans">{{ author.name }}</b>
+    <small>{{ author.article_count }} articles</small>
+  </a>
+{% else %}
+  <p class="empty">No authors yet.</p>
+{% endfor %}
+</div>
+{% endblock %}

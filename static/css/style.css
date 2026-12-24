@@ -1,0 +1,985 @@
+
+:root{
+--navy:#0b2a6b;
+--red:#c8382b;
+--bg:#fff;
+--surface:#f1f3f8;
+--ink:#10172b;
+--mute:#5a6480;
+--line:#dde2ee;
+--accent:#0b2a6b;
+--r:14px;
+--bg2:#e8eefb;
+--g1:rgba(200,56,43,.10);
+--g2:rgba(11,42,107,.12);
+box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--g1:rgba(200,56,43,.18);
+--g2:rgba(47,91,209,.2);
+--bg2:#121c3f;
+--bg:#0b1226;
+--surface:#151e3a;
+--ink:#eef1fa;
+--mute:#9aa6c8;
+--line:#26325a;
+--accent:#7ea2ff
+}}
+
+:root[data-theme="dark"]{
+--g1:rgba(200,56,43,.18);
+--g2:rgba(47,91,209,.2);
+--bg2:#121c3f;
+--bg:#0b1226;
+--surface:#151e3a;
+--ink:#eef1fa;
+--mute:#9aa6c8;
+--line:#26325a;
+--accent:#7ea2ff
+}
+
+html{
+scroll-padding-top:env(safe-area-inset-top,0px);
+scroll-behavior:smooth
+}
+
+*,*::before,*::after{
+box-sizing:border-box
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:17px/1.6 Georgia,"Times New Roman",serif;
+min-height:100vh;
+display:flex;
+flex-direction:column
+}
+
+h1,h2,h3,.sans,button,input,select,textarea,nav a{
+font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif
+}
+
+header{
+position:sticky;
+top:env(safe-area-inset-top,0px);
+z-index:5;
+background:var(--bg);
+border-bottom:6px solid var(--surface)
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0 0 auto;
+height:env(safe-area-inset-top,0px);
+background:var(--bg);
+z-index:10
+}
+
+.bar{
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+gap:14px;
+padding:10px 18px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+flex:none
+}
+
+.brand img{
+width:52px;
+height:52px;
+transition:transform .6s cubic-bezier(.2,.8,.2,1)
+}
+
+.brand:hover img{
+transform:rotate(-12deg) scale(1.06)
+}
+
+.word{
+font:700 26px/1 Georgia,serif;
+letter-spacing:.04em;
+background:linear-gradient(90deg,var(--navy),var(--red));
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent
+}
+
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .word{
+background:linear-gradient(90deg,#7ea2ff,#ff7a6b);
+-webkit-background-clip:text;
+background-clip:text
+}}
+
+.word small{
+font-weight:400;
+font-size:.8em;
+letter-spacing:0;
+margin-left:6px
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+flex:1;
+padding:4px 2px
+}
+
+.ddb{
+border:0;
+cursor:pointer;
+color:var(--ink);
+background:var(--surface);
+padding:8px 16px;
+border-radius:12px;
+font-size:15px;
+font-weight:600;
+transition:background .25s,color .25s,transform .25s
+}
+
+.ddb:hover{
+background:var(--line);
+transform:translateY(-2px)
+}
+
+.ddb.on{
+background:var(--navy);
+color:#fff
+}
+
+.dd{
+position:relative
+}
+
+.menu{
+position:absolute;
+top:calc(100% + 6px);
+left:0;
+min-width:210px;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:16px;
+padding:8px;
+box-shadow:0 14px 34px rgba(11,42,107,.18);
+display:grid;
+gap:4px;
+opacity:0;
+visibility:hidden;
+transform:translateY(-6px);
+transition:.22s;
+z-index:8
+}
+
+.menu::before{
+content:"";
+position:absolute;
+top:-8px;
+left:0;
+right:0;
+height:8px
+}
+
+.dd.open .menu{
+opacity:1;
+visibility:visible;
+transform:none
+}
+
+@media(hover:hover){
+.dd:hover .menu{
+opacity:1;
+visibility:visible;
+transform:none
+}}
+
+.menu a{
+background:transparent;
+border-radius:10px;
+padding:10px 14px
+}
+
+.menu a:hover{
+background:var(--surface);
+transform:none
+}
+
+.menu a.on{
+background:var(--navy);
+color:#fff
+}
+
+nav::-webkit-scrollbar{
+display:none
+}
+
+nav a{
+white-space:nowrap;
+text-decoration:none;
+color:var(--ink);
+background:var(--surface);
+padding:8px 16px;
+border-radius:12px;
+font-size:15px;
+font-weight:600;
+transition:background .25s,color .25s,transform .25s
+}
+
+nav a:hover{
+transform:translateY(-2px);
+background:var(--line)
+}
+
+nav a.on{
+background:var(--navy);
+color:#fff
+}
+
+nav a.acc{
+background:var(--red);
+color:#fff
+}
+
+main{
+max-width:1100px;
+width:100%;
+margin:auto;
+padding:22px 18px 60px;
+flex:1
+}
+
+.view{
+animation:in .45s cubic-bezier(.2,.8,.2,1)
+}
+
+@keyframes in{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:none}
+}
+
+h1.page{
+font:400 clamp(34px,6vw,56px)/1.05 Georgia,serif;
+margin:6px 0 20px;
+letter-spacing:-.02em
+}
+
+.item{
+display:grid;
+grid-template-columns:120px 1fr 230px;
+gap:22px;
+padding:22px;
+margin-bottom:16px;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:20px;
+cursor:pointer;
+align-items:start;
+transition:transform .3s,box-shadow .3s
+}
+
+.item:hover{
+transform:translateY(-3px);
+box-shadow:0 14px 30px rgba(11,42,107,.14)
+}
+
+.item .d{
+font-size:15px;
+color:var(--mute)
+}
+
+.item h2{
+font:400 clamp(26px,4vw,40px)/1.1 Georgia,serif;
+margin:0 0 8px;
+letter-spacing:-.01em;
+transition:color .25s
+}
+
+.item:hover h2{
+color:var(--red)
+}
+
+.item p{
+margin:0 0 6px;
+color:var(--mute);
+max-width:60ch
+}
+
+.by{
+color:var(--red);
+font-weight:700;
+font-size:16px
+}
+
+.tag{
+display:inline-block;
+font:600 13px "Trebuchet MS",sans-serif;
+background:var(--bg);
+color:var(--accent);
+padding:2px 10px;
+border-radius:99px;
+margin-bottom:8px
+}
+
+.pic{
+aspect-ratio:1/1;
+border-radius:var(--r);
+background-size:cover;
+background-position:center;
+display:grid;
+place-items:center;
+font-size:68px;
+overflow:hidden;
+transition:transform .5s cubic-bezier(.2,.8,.2,1)
+}
+
+.item:hover .pic{
+transform:scale(1.04) rotate(-1deg)
+}
+
+.thumb{
+display:block;
+width:100%;
+height:auto;
+max-height:440px;
+object-fit:contain;
+border-radius:var(--r);
+transition:transform .5s cubic-bezier(.2,.8,.2,1)
+}
+
+.item:hover .thumb{
+transform:scale(1.03) rotate(-1deg)
+}
+
+.hero{
+background:var(--navy);
+color:#fff;
+border-radius:22px;
+padding:34px;
+margin-bottom:26px;
+position:relative;
+overflow:hidden
+}
+
+.hero h1{
+font:400 clamp(30px,5vw,50px)/1.05 Georgia,serif;
+margin:0 0 8px
+}
+
+.hero p{
+margin:0;
+max-width:52ch;
+opacity:.9
+}
+
+.hero::after{
+content:"✸";
+position:absolute;
+right:26px;
+top:6px;
+font-size:120px;
+color:var(--red);
+opacity:.9;
+animation:spin 30s linear infinite
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+.art{
+max-width:720px;
+margin:auto
+}
+
+.art h1{
+font:400 clamp(32px,5vw,50px)/1.1 Georgia,serif;
+margin:8px 0
+}
+
+.art .pic{
+aspect-ratio:16/9;
+margin:18px 0;
+font-size:110px
+}
+
+.full{
+display:block;
+max-width:100%;
+height:auto;
+border-radius:var(--r);
+margin:18px auto
+}
+
+.art p.b{
+font-size:19px;
+line-height:1.75
+}
+
+.btn{
+border:0;
+border-radius:12px;
+padding:11px 20px;
+font-weight:700;
+font-size:15px;
+cursor:pointer;
+background:var(--navy);
+color:#fff;
+transition:transform .2s,filter .2s
+}
+
+.btn:hover{
+transform:translateY(-2px);
+filter:brightness(1.15)
+}
+
+.btn:active{
+transform:scale(.97)
+}
+
+.btn.red{
+background:var(--red)
+}
+
+.btn.ghost{
+background:var(--surface);
+color:var(--ink)
+}
+
+.card{
+background:var(--surface);
+border-radius:20px;
+padding:26px;
+max-width:460px;
+margin:20px auto
+}
+
+label{
+display:block;
+font:600 14px "Trebuchet MS",sans-serif;
+margin:14px 0 5px
+}
+
+input,select,textarea{
+width:100%;
+padding:11px 13px;
+border:2px solid var(--line);
+border-radius:10px;
+background:var(--bg);
+color:var(--ink);
+font-size:16px;
+transition:border-color .2s
+}
+
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{
+outline:3px solid var(--red);
+outline-offset:2px;
+border-color:var(--red)
+}
+
+textarea{
+min-height:130px;
+resize:vertical
+}
+
+.seg{
+display:flex;
+gap:8px
+}
+
+.seg label{
+flex:1;
+margin:0;
+cursor:pointer
+}
+
+.seg input{
+position:absolute;
+opacity:0;
+width:0
+}
+
+.seg span{
+display:block;
+text-align:center;
+padding:11px;
+border-radius:10px;
+border:2px solid var(--line);
+font-weight:700;
+transition:.2s
+}
+
+.seg input:checked+span{
+background:var(--navy);
+color:#fff;
+border-color:var(--navy)
+}
+
+.seg input:focus-visible+span{
+outline:3px solid var(--red)
+}
+
+.sec{
+overflow:hidden;
+max-height:0;
+opacity:0;
+transition:max-height .4s,opacity .4s
+}
+
+.sec.open{
+max-height:160px;
+opacity:1
+}
+
+.msg{
+color:var(--red);
+font-weight:600;
+min-height:22px;
+margin-top:10px;
+font-size:15px
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px
+}
+
+.list .li{
+display:flex;
+gap:12px;
+align-items:center;
+padding:12px;
+border-radius:12px;
+background:var(--surface);
+margin-bottom:10px;
+animation:in .3s
+}
+
+.li b{
+flex:1;
+font-family:"Trebuchet MS",sans-serif
+}
+
+.li small{
+color:var(--mute);
+display:block;
+font-weight:400
+}
+
+.toast{
+position:fixed;
+left:50%;
+bottom:calc(24px + env(safe-area-inset-bottom,0px));
+transform:translate(-50%,30px);
+background:var(--navy);
+color:#fff;
+padding:12px 22px;
+border-radius:99px;
+opacity:0;
+transition:.35s;
+z-index:20;
+font-family:"Trebuchet MS",sans-serif;
+font-weight:600;
+pointer-events:none
+}
+
+.toast.on{
+opacity:1;
+transform:translate(-50%,0)
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:var(--navy);
+color:#fff;
+font:600 16px "Trebuchet MS",sans-serif
+}
+
+.empty{
+padding:40px 0;
+color:var(--mute)
+}
+
+.strip{
+background:var(--navy);
+color:#fff;
+text-align:center;
+font:600 12px "Trebuchet MS",sans-serif;
+letter-spacing:.16em;
+text-transform:uppercase;
+padding:6px 10px
+}
+
+.tiles{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:12px;
+margin-bottom:30px
+}
+
+.tile{
+display:flex;
+flex-direction:column;
+gap:6px;
+color:#fff;
+text-decoration:none;
+border-radius:18px;
+padding:16px;
+font:700 16px "Trebuchet MS",sans-serif;
+transition:transform .25s,box-shadow .25s
+}
+
+.tile span{
+font-size:30px
+}
+
+.tile:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 26px rgba(11,42,107,.25)
+}
+
+.thanks{
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:24px;
+padding:clamp(22px,5vw,48px);
+position:relative;
+overflow:hidden
+}
+
+.thanks::after{
+content:"✸";
+position:absolute;
+right:20px;
+top:-10px;
+font-size:120px;
+color:var(--red);
+opacity:.15;
+pointer-events:none
+}
+
+.big{
+font-size:clamp(19px,2.6vw,23px);
+line-height:1.9;
+margin:0 0 1em
+}
+
+.thanks h1.page{
+font-style:italic
+}
+
+.grow{
+display:grid;
+grid-template-columns:70px 1fr 56px auto;
+gap:8px;
+margin-bottom:8px;
+align-items:center
+}
+
+.grow input{
+padding:8px
+}
+
+.grow .gc{
+padding:2px;
+height:42px
+}
+
+.cw{
+display:grid;
+grid-template-columns:auto 1fr;
+gap:28px;
+align-items:start;
+--s:clamp(30px,6vw,42px)
+}
+
+.cwg{
+overflow-x:auto;
+max-width:100%;
+padding:4px
+}
+
+.grid{
+display:grid;
+gap:2px;
+width:max-content
+}
+
+.cc{
+position:relative;
+width:var(--s);
+height:var(--s)
+}
+
+.cb{
+width:var(--s);
+height:var(--s)
+}
+
+.cc input{
+width:100%;
+height:100%;
+padding:0;
+text-align:center;
+font:700 18px "Trebuchet MS",sans-serif;
+text-transform:uppercase;
+border-radius:6px;
+border:2px solid var(--ink);
+background:var(--bg);
+color:var(--ink)
+}
+
+.cc input.hl{
+background:rgba(47,91,209,.25)
+}
+
+.cc input.ok{
+background:#cdeccf;
+color:#145a1b
+}
+
+.cc input.bad{
+background:#f8d0cb;
+color:#8a1d12
+}
+
+.cn{
+position:absolute;
+top:1px;
+left:3px;
+font:700 10px "Trebuchet MS",sans-serif;
+z-index:1;
+pointer-events:none;
+color:var(--mute)
+}
+
+.cwb{
+display:flex;
+gap:8px;
+margin-top:14px
+}
+
+.cwl ul{
+list-style:none;
+padding:0;
+margin:0 0 14px
+}
+
+.cwl li{
+padding:6px 10px;
+border-radius:8px;
+cursor:pointer;
+transition:background .2s
+}
+
+.cwl li:hover,.cwl li.on{
+background:var(--surface)
+}
+
+.cwl small{
+color:var(--mute)
+}
+
+@media(max-width:820px){
+.cw{
+grid-template-columns:1fr
+}}
+
+.wgb{
+display:grid;
+gap:6px;
+--ts:clamp(40px,11vw,56px);
+margin-bottom:14px
+}
+
+.wgr{
+display:grid;
+gap:6px;
+width:max-content
+}
+
+.wt{
+width:var(--ts);
+height:var(--ts);
+display:grid;
+place-items:center;
+border:2px solid var(--line);
+border-radius:10px;
+font:700 24px "Trebuchet MS",sans-serif;
+text-transform:uppercase
+}
+
+.wt.t0{
+background:#6b7390;
+border-color:#6b7390;
+color:#fff
+}
+
+.wt.t1{
+background:#e0a82e;
+border-color:#e0a82e;
+color:#1a1a1a
+}
+
+.wt.t2{
+background:#2e9d4f;
+border-color:#2e9d4f;
+color:#fff
+}
+
+.wt[style*="--i"]{
+animation:flip .5s both;
+animation-delay:calc(var(--i)*.12s)
+}
+
+@keyframes flip{
+from{transform:rotateX(90deg)}
+to{transform:none}
+}
+
+.wgin{
+display:flex;
+gap:10px;
+max-width:360px
+}
+
+.wgin input{
+text-transform:uppercase;
+font:700 20px "Trebuchet MS",sans-serif;
+letter-spacing:.2em;
+text-align:center
+}
+
+.wgk{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+margin-top:14px
+}
+
+.wgk .wt{
+width:34px;
+height:34px;
+font-size:16px;
+border-radius:8px
+}
+
+.authors{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:14px
+}
+
+.acard{
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+gap:4px;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:20px;
+padding:20px;
+text-decoration:none;
+color:var(--ink);
+transition:transform .3s,box-shadow .3s
+}
+
+.acard:hover{
+transform:translateY(-4px);
+box-shadow:0 14px 30px rgba(11,42,107,.14)
+}
+
+.acard small{
+color:var(--mute)
+}
+
+.av{
+transition:transform .6s cubic-bezier(.2,.8,.2,1)
+}
+
+.av:hover,.av:active,.acard:hover .av,.acard:active .av{
+transform:rotate(-12deg) scale(1.06)
+}
+
+.av{
+width:52px;
+height:52px;
+border-radius:50%;
+background:var(--navy);
+color:#fff;
+display:grid;
+place-items:center;
+font:700 22px "Trebuchet MS",sans-serif;
+margin-bottom:6px
+}
+
+.trbar{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+gap:10px;
+margin:12px 0 0;
+font-family:"Trebuchet MS",sans-serif
+}
+
+.trbar label{
+display:inline;
+margin:0
+}
+
+.trbar select{
+width:auto;
+padding:8px 12px
+}
+
+#ts{
+color:var(--mute);
+font-size:14px
+}
+
+@media(max-width:780px){
+.item{
+grid-template-columns:1fr 130px;
+gap:6px 14px
+}
+
+.item .d{
+grid-column:1/-1
+}
+
+.item .pic{
+font-size:44px
+}
+
+.bar{
+flex-wrap:wrap
+}
+
+.row{
+grid-template-columns:1fr
+}
+
+.hero::after{
+font-size:70px
+}}
+
+@media(prefers-reduced-motion:reduce){
+*{
+animation:none!important;
+transition:none!important
+}}

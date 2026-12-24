@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | DUNYASCOPE{% endblock %}
+{% block content %}
+<div class="art">
+    <a href="{{ url_for('genre', slug=article.category_slug) }}" class="tag" style="text-decoration:none">{{
+        article.category }}</a>
+    <div class="trbar">
+        <label for="language">🌐 Translate</label>
+        <select id="language" name="language">
+            <option value="en">Original (English)</option>
+            <option value="ru">Русский</option>
+            <option value="de">Deutsch</option>
+            <option value="tr">Türkçe</option>
+            <option value="az">Azərbaycanca</option>
+        </select>
+        <span id="ts" role="status"></span>
+    </div>
+    <h1 id="atitle">{{ article.title }}</h1>
+    <div class="by" style="display:flex;align-items:center;gap:10px">
+        <span class="av" style="width:40px;height:40px;font-size:18px;margin:0">{{ article.author[:1]|upper }}</span>
+        <div>By <a href="{{ url_for('author', author_id=article.author_id) }}" style="color:inherit">{{ article.author
+                }}</a>
+            <span style="color:var(--mute);font-weight:400">· {{ article.date }}</span>
+        </div>
+    </div>
+    {% if article.image %}<img class="full" src="{{ article.image }}" alt="{{ article.title }}">
+    {% else %}<div class="pic" style="background:{{ article.color|default('#0b2a6b') }}">{{ article.emoji|default('📰')
+        }}</div>{% endif %}
+    <div id="abody">{% for paragraph in article.body.split('\n') %}<p class="b">{{ paragraph }}</p>{% endfor %}</div>
+    <p><a class="btn ghost" style="text-decoration:none;display:inline-block" href="{{ url_for('index') }}">Back to
+            home</a></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    /* Translation UI can be connected to your translation route/API later. */
+    document.getElementById("language")?.addEventListener("change", function () {
+        document.getElementById("ts").textContent =
+            this.value === "en" ? "Original article." : "Translation will be connected to the Flask backend.";
+    });
+</script>
+{% endblock %}

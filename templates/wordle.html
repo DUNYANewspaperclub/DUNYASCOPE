@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Wordle | DUNYASCOPE{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('puzzles') }}">← Puzzles</a></p>
+<h1 class="page">Wordle</h1>
+<p style="color:var(--mute);margin:-8px 0 16px">Guess the {{ puzzle.letter_count }}-letter word in 6 tries. {% if
+    puzzle.hint %}Hint: {{ puzzle.hint }}{% endif %}</p>
+<div id="wgb" class="wgb" data-length="{{ puzzle.letter_count }}" data-answer="{{ puzzle.answer|upper }}"></div>
+<div class="wgin">
+    <input id="wgi" maxlength="{{ puzzle.letter_count }}" autocomplete="off" autocapitalize="characters"
+        aria-label="Your guess">
+    <button class="btn" id="wgg" type="button">Guess</button>
+</div>
+<div class="msg" id="wgm" role="status"></div>
+<div id="wgk" class="wgk"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+    (() => {
+        const board = document.getElementById("wgb");
+        if (!board) return;
+        const answer = board.dataset.answer;
+        const length = Number(board.dataset.length);
+        const input = document.getElementById("wgi");
+        const message = document.getElementById("wgm");
+        const keyboard = document.getElementById("wgk");
+        const guesses = [];
+        let finished = false;
+
+        function draw() {
+            board.innerHTML = "";
+            for (let row = 0; row < 6; row++) {
+                const line = document.createElement("div");
+                line.className = "wgr";
+                line.style.gridTemplateColumns = `repeat(${length},var(--ts))`;
+                for (let col = 0; col < length; col++) {
+                    const tile = document.createElement("div");
+                    tile.className = "wt";
+                    const guess = guesses[row];
+                    if (guess) {
+                        tile.textContent = guess.word[col];
+                        tile.classList.add(guess.states[col] === 2 ? "t2" : guess.states[col] === 1 ? "t1" : "t0");
+                    }
+                    line.appendChild(tile);
+                }
+                board.appendChild(line);
+            }
+        }
+
+        function submit() {
+            if (finished) return;
+            const word = input.value.trim().toUpperCase();
+            if (word.length !== length || !/^[A-Z]+$/.test(word)) {
+                message.textContent = `Enter a ${length}-letter word using A-Z.`;
+                return;
+            }
+            const remaining = answer.split("");
+            const states = Array(length).fill(0);
+            for (let i = 0; i < length; i++) {
+                if (word[i] === answer[i]) { states[i] = 2; remaining[i] = ""; }
+            }
+            for (let i = 0; i < length; i++) {
+                if (states[i] === 0) {
+                    const at = remaining.indexOf(word[i]);
+                    if (at !== -1) { states[i] = 1; remaining[at] = ""; }
+                }
+            }
+            guesses.push({ word, states });
+            input.value = "";
+            draw();
+            if (word === answer) { finished = true; message.textContent = "🎉 You got it!"; }
+            else if (guesses.length === 6) { finished = true; message.textContent = `The word was ${answer}.`; }
+            else message.textContent = `${6 - guesses.length} tries remaining.`;
+        }
+        document.getElementById("wgg").addEventListener("click", submit);
+        input.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+        draw();
+    })();
+</script>
+{% endblock %}

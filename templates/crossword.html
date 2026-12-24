@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ puzzle.title }} | DUNYASCOPE{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('puzzles') }}">← Puzzles</a></p>
+<h1 class="page">{{ puzzle.title }}</h1>
+<p style="color:var(--mute)">Fill the grid using the clues.</p>
+<div class="cw">
+  <div class="cwg">
+    <div class="grid" style="grid-template-columns:repeat({{ puzzle.width }},var(--s))">
+    {% for cell in puzzle.cells %}
+      <div class="cc">
+        {% if cell.blocked %}<div class="cb" style="background:var(--ink);border-radius:4px"></div>
+        {% else %}
+          {% if cell.number %}<span class="cn">{{ cell.number }}</span>{% endif %}
+          <input type="text" maxlength="1" data-answer="{{ cell.answer|default('') }}" aria-label="Crossword cell">
+        {% endif %}
+      </div>
+    {% endfor %}
+    </div>
+    <div class="cwb"><button class="btn" type="button" id="check-crossword">Check answers</button><button class="btn ghost" type="button" id="clear-crossword">Clear</button></div>
+    <p class="msg" id="crossword-message" role="status"></p>
+  </div>
+  <div class="cwl">
+    <h2 class="sans">Across</h2>
+    <ul>{% for clue in puzzle.across %}<li><b>{{ clue.number }}.</b> {{ clue.text }}</li>{% endfor %}</ul>
+    <h2 class="sans">Down</h2>
+    <ul>{% for clue in puzzle.down %}<li><b>{{ clue.number }}.</b> {{ clue.text }}</li>{% endfor %}</ul>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("check-crossword")?.addEventListener("click", () => {
+  const cells = [...document.querySelectorAll("[data-answer]")];
+  let correct = 0;
+  cells.forEach(cell => {
+    const ok = cell.value.trim().toUpperCase() === cell.dataset.answer.toUpperCase();
+    cell.classList.toggle("ok", ok);
+    cell.classList.toggle("bad", !ok);
+    if (ok) correct++;
+  });
+  document.getElementById("crossword-message").textContent = `${correct} of ${cells.length} letters correct.`;
+});
+document.getElementById("clear-crossword")?.addEventListener("click", () => {
+  document.querySelectorAll("[data-answer]").forEach(cell => { cell.value = ""; cell.classList.remove("ok","bad"); });
+  document.getElementById("crossword-message").textContent = "";
+});
+</script>
+{% endblock %}

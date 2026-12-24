@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Puzzles | DUNYASCOPE{% endblock %}
+{% block content %}
+<h1 class="page">Puzzles</h1>
+<p style="max-width:56ch;color:var(--mute);margin:-8px 0 0">Games and brain-teasers made by our newspaper club.</p>
+
+<h2 class="sans" style="margin:26px 0 4px">🧩 Crosswords</h2>
+<p style="color:var(--mute);margin:0 0 12px">Fill the grid using the clues.</p>
+<div class="authors">
+{% for puzzle in crosswords %}
+  <a class="acard" href="{{ url_for('crossword', puzzle_id=puzzle.id) }}">
+    <span class="av" style="border-radius:14px">🧩</span>
+    <b class="sans">{{ puzzle.title }}</b><small>{{ puzzle.word_count }} words</small>
+  </a>
+{% else %}<p class="empty">No crosswords yet.</p>{% endfor %}
+</div>
+
+<h2 class="sans" style="margin:26px 0 4px">🟩 Wordle</h2>
+<p style="color:var(--mute);margin:0 0 12px">Guess the secret word in six tries.</p>
+<div class="authors">
+{% for puzzle in wordles %}
+  <a class="acard" href="{{ url_for('wordle', puzzle_id=puzzle.id) }}">
+    <span class="av" style="border-radius:14px">🟩</span>
+    <b class="sans">{{ puzzle.title }}</b><small>{{ puzzle.letter_count }} letters</small>
+  </a>
+{% else %}<p class="empty">No Wordle games yet.</p>{% endfor %}
+</div>
+{% endblock %}

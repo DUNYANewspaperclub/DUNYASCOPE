@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sign up | DUNYASCOPE{% endblock %}
+{% block content %}
+<div class="card">
+    <h1 class="page" style="font-size:34px">Create an account</h1>
+    <p style="color:var(--mute)">Join the DUNYASCOPE community.</p>
+    <form method="POST" action="{{ url_for('register') }}">
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="40" required
+            value="{{ request.form.get('name','') }}">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required
+            value="{{ request.form.get('email','') }}">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+        <label for="role">Join as</label>
+        <select id="role" name="role" required>
+            <option value="viewer">Viewer</option>
+            <option value="admin">Admin</option>
+        </select>
+        <div id="security-question" hidden>
+            <label for="security-answer">Security question: What is Aykhan’s favorite musical?</label>
+            <input id="security-answer" name="security_answer" autocomplete="off">
+        </div>
+        {% if error %}<div class="msg">{{ error }}</div>{% endif %}
+        <button class="btn" type="submit" style="width:100%;margin-top:14px">Create account</button>
+    </form>
+    <p style="margin-bottom:0">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    const role = document.getElementById("role");
+    const security = document.getElementById("security-question");
+    function updateSecurity() {
+        security.hidden = role.value !== "admin";
+    }
+    role.addEventListener("change", updateSecurity);
+    updateSecurity();
+</script>
+{% endblock %}

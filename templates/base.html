@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>{% block title %}DUNYASCOPE{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="strip">
+        Voices of our school · by the Newspaper-club
+    </div>
+
+    <header>
+        <div class="bar">
+
+            <a class="brand" href="/" aria-label="DUNYASCOPE home">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="DUNYASCOPE logo">
+                <span class="word">DUNYASCOPE</span>
+            </a>
+
+            <nav id="nav" aria-label="Sections">
+
+                <a href="/">Home</a>
+
+                <div class="dd">
+                    <a href="#" class="ddb">Genres ▾</a>
+
+                    <div class="menu">
+                        <a href="/genre/school-life">School Life</a>
+                        <a href="/genre/fashion">Fashion</a>
+                        <a href="/genre/arts">Arts</a>
+                        <a href="/genre/music">Music</a>
+                        <a href="/genre/foods">Foods</a>
+                        <a href="/genre/hot-takes">Hot Takes</a>
+                    </div>
+                </div>
+
+                <a href="/authors">Authors</a>
+                <a href="/contributors">Contributors</a>
+                <a href="/puzzles">Puzzles</a>
+                <a href="/about">About</a>
+
+                <a href="/login" class="acc">Login</a>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="app">
+        <div class="view">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer id="foot">
+        DUNYASCOPE · Voices of our school
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

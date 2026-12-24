@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Log in | DUNYASCOPE{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 class="page" style="font-size:34px">Welcome back</h1>
+  <p style="color:var(--mute)">Log in to your DUNYASCOPE account.</p>
+  <form method="POST" action="{{ url_for('login') }}">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required value="{{ request.form.get('email','') }}">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:8px 0 0">
+      <input type="checkbox" id="show-password" style="width:auto"> Show password
+    </label>
+    {% if error %}<div class="msg">{{ error }}</div>{% endif %}
+    <button class="btn" type="submit" style="width:100%;margin-top:14px">Log in</button>
+  </form>
+  <p style="margin-bottom:0">Don't have an account? <a href="{{ url_for('register') }}">Sign up</a></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("show-password")?.addEventListener("change", function () {
+  document.getElementById("password").type = this.checked ? "text" : "password";
+});
+</script>
+{% endblock %}
