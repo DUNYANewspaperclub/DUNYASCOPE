@@ -58,4 +58,3 @@ textarea{min-height:130px;resize:vertical}
 .row{grid-template-columns:1fr}
 .hero::after{font-size:70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
